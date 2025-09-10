@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment DanzzOfficial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .payment-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+        
+        .payment-image {
+            flex: 1;
+            min-width: 300px;
+            background: #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        
+        .payment-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-item h3 {
+            color: #4b6cb7;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-item h3 i {
+            margin-right: 10px;
+        }
+        
+        .info-item p {
+            font-size: 1.1rem;
+            margin-left: 35px;
+        }
+        
+        .copy-btn {
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #3a559d;
+        }
+        
+        .instructions {
+            padding: 30px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+        
+        .instructions h2 {
+            color: #4b6cb7;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step i {
+            font-size: 2.5rem;
+            color: #4b6cb7;
+            margin-bottom: 15px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .footer {
+            background: #182848;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .highlight {
+            background-color: #fff8e1;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #e65100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DanzzOfficial Payment</h1>
+            <p>Lakukan pembayaran dengan mudah melalui DANA atau QRIS</p>
+        </div>
+        
+        <div class="content">
+            <div class="payment-info">
+                <div class="info-item">
+                    <h3><i class="fas fa-money-bill-wave"></i> Nomor DANA</h3>
+                    <p id="dana-number">083165540275</p>
+                    <button class="copy-btn" onclick="copyToClipboard('083165540275')">Salin Nomor</button>
+                </div>
+                
+                <div class="info-item">
+                    <h3><i class="fas fa-qrcode"></i> QRIS</h3>
+                    <p>Scan kode QRIS di samping untuk pembayaran</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3><i class="fas fa-info-circle"></i> Informasi Penting</h3>
+                    <p>Setelah melakukan pembayaran, harap simpan bukti transfer dan hubungi kami melalui WhatsApp untuk konfirmasi.</p>
+                </div>
+            </div>
+            
+            <div class="payment-image">
+                <img src="https://files.catbox.moe/m5lmxv.jpeg" alt="QRIS DanzzOfficial">
+                <p style="margin-top: 20px; font-style: italic;">Scan QR code di atas untuk pembayaran</p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>Cara Pembayaran</h2>
+            <div class="steps">
+                <div class="step">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>1. Buka Aplikasi</h3>
+                    <p>Buka aplikasi DANA atau mobile banking Anda</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-qrcode"></i>
+                    <h3>2. Scan QR Code</h3>
+                    <p>Gunakan fitur scan QR pada aplikasi Dana</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>3. Konfirmasi</h3>
+                    <p>Konfirmasi pembayaran dan simpan buktinya</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 DanzzOfficial - All rights reserved</p>
+            <p>Hubungi kami: danzzofficial@example.com</p>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor DANA berhasil disalin: ' + text);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+        
+        // Animasi untuk elemen ketika di-scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.info-item, .step');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            items.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
